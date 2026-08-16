@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+settings.json
+.vscode/
+TestResults/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+*.log
+publish/
+*.7z
