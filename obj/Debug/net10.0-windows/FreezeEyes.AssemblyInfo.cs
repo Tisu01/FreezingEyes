@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FreezeEyes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0f32a89b68f85222e9796bf0bafda36c74c93aaa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("FreezeEyes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FreezeEyes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
