@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "DsM3LjmanaM=",
+  "success": true,
+  "projectFilePath": "D:\\Unity\\Apka.ERWIN\\TooltipFreezeEyes\\FreezeEyes\\FreezeEyes.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Artur\\.nuget\\packages\\opencvsharp4\\4.14.0.20261127\\opencvsharp4.4.14.0.20261127.nupkg.sha512",
+    "C:\\Users\\Artur\\.nuget\\packages\\opencvsharp4.runtime.win\\4.14.0.20261127\\opencvsharp4.runtime.win.4.14.0.20261127.nupkg.sha512"
+  ],
+  "logs": []
+}
