@@ -1,346 +1,250 @@
 # 👁️ FreezingEyes
 
-**Smart in-game tooltip capture tool for Windows.**
+**FreezingEyes** is a lightweight Windows accessibility tool that allows users to capture, freeze, and keep screen regions visible after they would normally disappear.
 
-FreezingEyes automatically detects, crops, and freezes item descriptions, tooltips, and other temporary UI panels displayed in games.
-
-The application uses **OpenCV-based image analysis** to detect newly appearing interface elements and display them in a separate, movable window.
-
-FreezingEyes was designed especially for people who use **eye trackers or other alternative input methods**, where keeping the cursor over an item while simultaneously reading its description may be difficult or inconvenient.
+The application was designed primarily for users of eye trackers and alternative input devices, but it can be useful for anyone who needs to preserve temporary on-screen information.
 
 ---
 
-## 🎯 Why FreezingEyes?
+# 🎯 Why FreezingEyes?
 
-Many games display important information only while the mouse cursor remains over an item, link, skill, equipment slot, or another UI element.
+Many games and applications display important information only while the cursor remains over an item, tooltip, menu entry, or interface element.
 
-For traditional mouse users this usually isn't a problem.
+For users of eye tracking systems, moving their gaze away may also move the mouse cursor, causing the information to disappear before it can be fully read.
 
-For players using an **eye tracker**, however, moving their gaze away from the object may also move the cursor — causing the tooltip to disappear before it can be read.
+FreezingEyes solves this problem by allowing the user to:
 
-FreezingEyes solves this problem by:
-
-1. Detecting the temporary tooltip.
-2. Capturing it from the screen.
-3. Cropping the relevant area.
-4. Displaying it in a separate window.
-5. Keeping the captured information visible even after the original tooltip disappears.
-
-This allows the user to freely move their gaze or cursor while continuing to read the captured information.
+- Capture any screen region
+- Freeze the captured image in a separate overlay window
+- Continue reading after the original UI element disappears
+- Reopen previous captures from history
 
 ---
 
-## ✨ Features
+# ✨ Features
 
-- 👁️ Designed with **eye tracker users** in mind
-- 🔍 Automatic tooltip detection
-- 🧠 OpenCV-based image analysis
-- 🖼️ Automatic cropping of detected UI elements
-- ❄️ Freeze temporary tooltips on screen
-- 🪟 Movable capture windows
-- 🔎 Zoom captured images in and out
-- 💾 Manual screenshot saving
-- 📁 Optional automatic screenshot saving
-- 🖱️ Global mouse input detection
-- ⚙️ Configurable activation methods
-- ⏱️ Configurable capture delay
-- 🛑 Configurable cooldown between captures
-- 🔄 Baseline frame comparison
-- 🎨 Detection of text-heavy and colored-text panels
-- 🧩 Multiple detection modes
-- 🧹 Automatic cleanup of captured images and application resources
+- ✅ Screen Region Capture
+- ✅ Overlay Windows
+- ✅ Persistent Capture History
+- ✅ Thumbnail Gallery
+- ✅ Individual Capture Deletion
+- ✅ Multi-Monitor Support
+- ✅ Configurable Mouse Trigger Button
+- ✅ Configurable Click Count Trigger
+- ✅ Configurable Time Window
+- ✅ Configurable Cooldown
+- ✅ Automatic 30-Second Selection Timeout
+- ✅ Dashboard View
+- ✅ Settings Persistence
+- ✅ Local Capture Storage
+- ✅ Reopen Previous Captures
 
 ---
 
-## 🧠 OpenCV Detection
+# 🖱️ Activation
 
-The recommended detection mode in FreezingEyes uses **OpenCV**.
+FreezingEyes can be activated using a configurable mouse trigger.
 
-Instead of simply taking a fixed screenshot around the cursor, FreezingEyes analyzes the screen and attempts to determine which UI element is actually a tooltip.
+### Supported Buttons
 
-The detector can analyze characteristics such as:
+- Left Mouse Button
+- Middle Mouse Button
+- Right Mouse Button
 
-- newly appearing screen regions,
-- differences between previous and current frames,
-- text-heavy areas,
-- colored text,
-- panel structure,
-- alignment of text,
-- dark tooltip backgrounds,
-- position of detected UI elements.
+### Supported Click Counts
 
-### Baseline comparison
+- Double Click
+- Triple Click
+- Quadruple Click
+- Custom Click Count
 
-One of the important parts of the detection system is **baseline frame comparison**.
-
-FreezingEyes keeps previous screen frames and compares them with the current image.
-
-This helps distinguish between:
-
-**Static interface elements**
-
-Examples:
-
-- chat windows,
-- inventory backgrounds,
-- HUD elements,
-- permanent menus.
-
-and:
-
-**Newly appearing elements**
-
-Examples:
-
-- item descriptions,
-- equipment statistics,
-- bonus information,
-- links opened from chat,
-- temporary information panels.
-
-This significantly reduces the chance of capturing a permanent UI element instead of the tooltip that just appeared.
+The activation method can be configured in the Settings menu.
 
 ---
 
-## 🖱️ Activation Methods
+# 📂 Capture History
 
-FreezingEyes supports several ways to trigger a capture:
+Captured regions are automatically stored on disk and remain available between application launches.
 
-- **Hold mouse button**
-- **Double click**
-- **Triple click**
-- **Quadruple click**
+History provides:
 
-The activation mouse button can also be configured.
-
-Supported buttons include:
-
-- Left mouse button
-- Right mouse button
-- Middle mouse button
-
-This makes it possible to configure FreezingEyes depending on the game and the user's input method.
+- Thumbnail previews
+- Persistent storage
+- Reopening previous captures
+- Individual capture deletion
+- Quick preview gallery
 
 ---
 
-## 🖼️ Capture Window
+# 🖥️ Multi-Monitor Support
 
-After a tooltip is detected, FreezingEyes creates a separate window containing the captured image.
+FreezingEyes fully supports multi-monitor setups, including configurations where secondary displays are positioned to the left of the primary monitor.
 
-The capture window can be:
-
-- moved around the screen,
-- zoomed in,
-- zoomed out,
-- minimized,
-- saved as an image,
-- closed when no longer needed.
-
-The original tooltip no longer needs to remain visible.
+Screen selection works across the entire virtual desktop.
 
 ---
 
-## 💾 Automatic Saving
+# ⚙️ Configuration
 
-FreezingEyes can optionally save every successful capture automatically.
-
-You can select a destination folder in the application settings.
-
-Captured images are stored as screenshots and can be reviewed later.
-
-Automatic saving can be disabled if you only want to use temporary overlay windows.
-
----
-
-## ⚙️ Configuration
-
-The application provides several configurable options:
+FreezingEyes provides several configurable options:
 
 | Setting | Description |
-|---|---|
-| Activation button | Mouse button used to trigger detection |
-| Activation method | Hold, double, triple, or quadruple click |
-| Detection method | Selects the tooltip detection algorithm |
-| Hold time | Time required to hold the activation button |
-| Click delay | Maximum delay between consecutive clicks |
-| Capture delay | Delay before tooltip detection begins |
+|----------|-------------|
+| Trigger Button | Mouse button used to activate capture |
+| Click Count | Number of clicks required |
+| Time Window | Maximum delay between clicks |
 | Cooldown | Minimum time between captures |
-| Auto Save | Automatically saves successful captures |
-| Save Folder | Directory used for automatic screenshots |
+| History | Enable or disable capture history |
+
+Settings are automatically saved and restored between sessions.
 
 ---
 
-## 🧩 Detection Modes
+# ⏱️ Selection Timeout
 
-FreezingEyes currently contains multiple detection methods.
+To prevent accidental freezes from remaining active forever, the capture overlay automatically closes after 30 seconds if no selection is made.
 
-### OpenCV
+The user may also cancel manually using:
 
-The recommended method.
-
-Uses image processing and frame comparison to locate newly appearing tooltip-like UI elements.
-
-### Legacy Bounding Box
-
-The original heuristic detection method.
-
-It remains available as an alternative for games where the OpenCV detector does not perform well.
-
-### Legacy Exact Shape
-
-Alternative legacy capture mode intended for more precise cropping.
-
-Different games render their interfaces differently, so keeping multiple detection methods allows users to choose the one that works best for a particular game.
+- **Escape**
+- Closing the overlay window
 
 ---
 
-## 🖥️ Requirements
+# 🖼️ Overlay Windows
 
-FreezingEyes is currently designed for **Windows**.
+Captured regions are displayed in separate overlay windows.
 
-### Development requirements
+This allows the user to:
+
+- Move the capture anywhere on screen
+- Continue reading after the original element disappears
+- Keep multiple captures open simultaneously
+
+---
+
+# 💾 Storage
+
+All captures are stored locally on the user's computer.
+
+Images are saved inside the application's capture directory and automatically reappear in History after restarting the application.
+
+No cloud services or online processing are required.
+
+---
+
+# ♿ Accessibility
+
+The primary goal of FreezingEyes is to make temporary on-screen information easier to access.
+
+The application may be useful for users of:
+
+- Eye trackers
+- Head tracking systems
+- Alternative pointing devices
+- Accessibility controllers
+- Limited-mobility input setups
+- Other assistive technologies
+
+---
+
+# 🖥️ Requirements
+
+### Runtime
 
 - Windows
-- .NET 10
-- Windows Forms
-- OpenCvSharp
-- MouseKeyHook
+- .NET 10 Runtime
 
-A compatible OpenCV/OpenCvSharp Windows runtime is also required when building the application from source.
+### Development
+
+- Windows
+- .NET 10 SDK
+- Windows Forms
 
 ---
 
-## 🛠️ Building From Source
+# 🛠️ Building From Source
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/FreezingEyes.git
+git clone https://github.com/Tisu01/FreezingEyes.git
 ```
 
-Open the project directory:
+Open the project:
 
 ```bash
 cd FreezingEyes
 ```
 
-Restore NuGet packages:
+Restore packages:
 
 ```bash
 dotnet restore
 ```
 
-Build the project:
+Build:
 
 ```bash
-dotnet build
+dotnet build FreezeEyes.csproj
 ```
 
-Or open the project in **Visual Studio** and build it normally.
+Publish Release:
+
+```bash
+dotnet publish FreezeEyes.csproj -c Release -r win-x64 --self-contained true
+```
 
 ---
 
-## 🚧 Project Status
+# 🚧 Project Status
 
-FreezingEyes is currently under active development.
+**Version 1.0.0**
 
-Tooltip detection can behave differently depending on:
+Core functionality is complete and fully usable.
 
-- game UI design,
-- tooltip transparency,
-- background animations,
-- text colors,
-- resolution,
-- UI scaling,
-- other interface elements displayed near the tooltip.
+Future versions may introduce:
 
-The detection algorithm will continue to be improved based on testing in different games and UI environments.
+- Additional trigger methods
+- System tray support
+- Startup integration
+- Further accessibility improvements
 
 ---
 
-## 🐛 Reporting Problems
+# 🔒 Privacy
 
-If FreezingEyes detects the wrong UI element or fails to detect a tooltip, please open a GitHub Issue.
+FreezingEyes performs all operations locally.
 
-When reporting a detection problem, it is helpful to include:
+The application:
 
-- the game name,
-- a screenshot showing the tooltip,
-- the selected detection mode,
-- screen resolution,
-- UI scaling if applicable,
-- a short description of what FreezingEyes detected incorrectly.
+- Does not require an account
+- Does not upload screenshots
+- Does not use cloud processing
+- Does not collect user data
 
-Screenshots are particularly useful for improving the detection algorithm.
+All captures remain on the user's computer.
 
 ---
 
-## 🤝 Contributing
+# 📜 License
 
-Contributions are welcome.
+FreezingEyes is licensed under the GNU General Public License v3.0 (GPL-3.0).
 
-You can help by:
-
-- reporting detection problems,
-- testing FreezingEyes in different games,
-- suggesting accessibility improvements,
-- improving tooltip detection,
-- optimizing OpenCV processing,
-- improving the user interface,
-- submitting pull requests.
-
-Accessibility-related feedback from users of **eye trackers and alternative input devices** is especially valuable.
+See the LICENSE file for the complete license text.
 
 ---
 
-## ♿ Accessibility
+# 👨‍💻 Author
 
-The primary goal of FreezingEyes is to make temporary game UI information easier to access.
+**Artur Świerczyński**
 
-While the project was initially designed around eye tracker usage, it may also be useful for people using:
-
-- alternative pointing devices,
-- head tracking,
-- accessibility controllers,
-- limited-mobility input setups,
-- other assistive technologies.
-
-If you use an accessibility device and FreezingEyes could better support your setup, feel free to suggest improvements.
+FreezingEyes was created as an accessibility-focused utility designed to make temporary screen information easier to access and read.
 
 ---
 
-## 🔒 Privacy
+# ⭐ Support the Project
 
-FreezingEyes performs screen capture and image analysis locally on the user's computer.
-
-The application is designed to analyze captured screen regions for tooltip detection.
-
-FreezingEyes does not require an online account or cloud-based image processing for its core detection functionality.
-
----
-
-## 📜 License
-
-FreezingEyes is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
-
-You are free to use, study, modify, and redistribute the software under the terms of the GPL-3.0 license.
-
-Modified versions distributed to others must comply with the requirements of the GPL-3.0 license.
-
-See the `LICENSE` file for the complete license text.
-
----
-
-## 👨‍💻 Author
-
-**Created by Artur Świerczyński**
-
-FreezingEyes started as a project focused on making temporary in-game information easier to access for people using eye trackers and alternative input methods.
-
----
-
-## ⭐ Support the Project
-
-If FreezingEyes is useful to you, consider giving the repository a **Star ⭐**.
+If FreezingEyes is useful to you, consider giving the repository a Star ⭐.
 
 It helps the project reach more users who may benefit from it.
