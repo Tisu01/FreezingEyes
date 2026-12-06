@@ -1,12 +1,15 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
+
+
 
 namespace FreezeEyes.Input;
 
 public sealed class GlobalMouseHook : IDisposable
 {
     public event Action<MouseButtons>? MouseClicked;
+
+    public event Action<MouseButtons>? MouseReleased;
 
     private IntPtr _hookId = IntPtr.Zero;
 
@@ -24,8 +27,7 @@ public sealed class GlobalMouseHook : IDisposable
             return;
         }
 
-        _hookId =
-            SetHook(_proc);
+        _hookId = SetHook(_proc);
     }
 
     public void Stop()
@@ -35,11 +37,9 @@ public sealed class GlobalMouseHook : IDisposable
             return;
         }
 
-        UnhookWindowsHookEx(
-            _hookId);
+        UnhookWindowsHookEx(_hookId);
 
-        _hookId =
-            IntPtr.Zero;
+        _hookId = IntPtr.Zero;
     }
 
     public void Dispose()
@@ -87,6 +87,21 @@ public sealed class GlobalMouseHook : IDisposable
                     MouseClicked?.Invoke(
                         MouseButtons.Middle);
                     break;
+
+                case WM_LBUTTONUP:
+                    MouseReleased?.Invoke(
+                        MouseButtons.Left);
+                    break;
+
+                case WM_RBUTTONUP:
+                    MouseReleased?.Invoke(
+                        MouseButtons.Right);
+                    break;
+
+                case WM_MBUTTONUP:
+                    MouseReleased?.Invoke(
+                        MouseButtons.Middle);
+                    break;
             }
         }
 
@@ -107,6 +122,10 @@ public sealed class GlobalMouseHook : IDisposable
     private const int WM_LBUTTONDOWN = 0x0201;
     private const int WM_RBUTTONDOWN = 0x0204;
     private const int WM_MBUTTONDOWN = 0x0207;
+
+    private const int WM_LBUTTONUP = 0x0202;
+    private const int WM_RBUTTONUP = 0x0205;
+    private const int WM_MBUTTONUP = 0x0208;
 
     [DllImport("user32.dll")]
     private static extern IntPtr SetWindowsHookEx(

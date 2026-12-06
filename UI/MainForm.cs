@@ -57,6 +57,12 @@ public MainForm()
                 button);
         };
 
+        _mouseHook.MouseReleased +=
+    button =>
+    {
+        // Future Hold Trigger
+    };
+
     _trigger.Triggered +=
         () =>
         {
