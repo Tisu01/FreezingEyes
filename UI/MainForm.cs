@@ -63,17 +63,18 @@ public MainForm()
         // Future Hold Trigger
     };
 
-    _trigger.Triggered +=
-        () =>
-        {
-            BeginInvoke(
-                () =>
-                {
-                    FreezeButton_Click(
-                        null,
-                        EventArgs.Empty);
-                });
-        };
+
+_trigger.Triggered +=
+    () =>
+    {
+        BeginInvoke(
+            () =>
+            {
+                FreezeButton_Click(
+                    null,
+                    EventArgs.Empty);
+            });
+    };
 
     _mouseHook.Start();
 }
